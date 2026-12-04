@@ -24,6 +24,21 @@
   <!-- Small client-side QR renderer for the share card. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script>
+    // Retry the renderer from jsDelivr if the primary CDN is unavailable.
+    window.addEventListener('error', function (event) {
+      if (event.target && event.target.tagName === 'SCRIPT' && event.target.src.includes('cdnjs.cloudflare.com/ajax/libs/qrcodejs')) {
+        const fallback = document.createElement('script');
+        fallback.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+        fallback.onload = function () { if (window.drawShareQr) window.drawShareQr(); };
+        fallback.onerror = function () {
+          const note = document.getElementById('share-qr-note');
+          if (note) note.textContent = 'QR code could not load. Check your connection and refresh.';
+        };
+        document.head.appendChild(fallback);
+      }
+    }, true);
+  </script>
+  <script>
     tailwind.config = {
       theme: {
         extend: {
@@ -1367,6 +1382,7 @@
           correctLevel: QRCode.CorrectLevel.H
         });
       }
+      window.drawShareQr = drawShareQr;
       modalShareUrlInput.addEventListener('input', drawShareQr);
 
       function getSpoilerFreeInvite() {
@@ -1419,7 +1435,15 @@
           const invite = getSpoilerFreeInvite();
 
           if (action === 'whatsapp') {
-            window.open(`https://wa.me/?text=${encodeURIComponent(invite)}`, '_blank', 'noopener,noreferrer');
+            // A real link click stays within the browser's user gesture, so popup
+            // blockers on mobile browsers do not swallow the WhatsApp handoff.
+            const whatsappLink = document.createElement('a');
+            whatsappLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(invite)}`;
+            whatsappLink.target = '_blank';
+            whatsappLink.rel = 'noopener noreferrer';
+            document.body.appendChild(whatsappLink);
+            whatsappLink.click();
+            whatsappLink.remove();
           } else if (action === 'native') {
             if (navigator.share) {
               try {
