@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Jungle Surprise 🌿 Tap to Reveal Her Name</title>
+
+  <!-- 100% Spoiler-Free Open Graph & Twitter Preview Tags -->
+  <meta name="description" content="Our little cub finally has a name! Tap the jungle leaves to unlock the surprise." />
+  <meta property="og:title" content="A Little Jungle Surprise 🌿 Tap to Reveal Her Name" />
+  <meta property="og:description" content="Our little cub finally has a name! Tap the jungle leaves to unlock the surprise." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Little Jungle Surprise 🌿 Tap to Reveal Her Name" />
+  <meta name="twitter:description" content="Our little cub finally has a name! Tap the jungle leaves to unlock the surprise." />
+
+  <!-- Google Fonts: Playfair Display, Quicksand, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Small client-side QR renderer for the share card. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            parchment: '#F6F0E4',
+            sage: {
+              light: '#DCE9DF',
+              DEFAULT: '#7FA688',
+              dark: '#5B8164'
+            },
+            forest: {
+              DEFAULT: '#234232',
+              deep: '#172E22'
+            },
+            gold: {
+              light: '#F5E4C3',
+              DEFAULT: '#D4A359',
+              deep: '#B08038'
+            },
+            peach: {
+              light: '#FCEAE6',
+              DEFAULT: '#F4C2B8',
+              deep: '#D88D7F'
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Sans Devanagari"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Storybook Watercolor Jungle Palette & Ambient Styling */
+    body {
+      background-color: #FDFBF7;
+      color: #234232;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(ellipse 55% 45% at 10% 15%, rgba(127, 166, 136, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 45% at 90% 20%, rgba(244, 194, 184, 0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 50% at 50% 85%, rgba(212, 163, 89, 0.12) 0%, transparent 70%);
+    }
+
+    /* Glassmorphic Storybook Card */
+    .jungle-card {
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(127, 166, 136, 0.28);
+      box-shadow: 0 12px 32px rgba(35, 66, 50, 0.07), 0 2px 6px rgba(35, 66, 50, 0.04);
+    }
+
+    /* Gentle Leaf Sway Animation */
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
+      50% { transform: rotate(2.4deg) translateY(-3px); }
+    }
+    .animate-sway {
+      animation: leafSway 4.2s ease-in-out infinite;
+    }
+
+    /* Medallion Leaf Parting Transitions */
+    .medallion-cover-left,
+    .medallion-cover-right {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .medallion-btn.revealed .medallion-cover-left {
+      transform: translateX(-85%) rotate(-24deg) scale(0.85);
+      opacity: 0;
+    }
+    .medallion-btn.revealed .medallion-cover-right {
+      transform: translateX(85%) rotate(24deg) scale(0.85);
+      opacity: 0;
+    }
+    .medallion-btn.revealed .tap-hint {
+      opacity: 0;
+      transform: scale(0.75);
+    }
+
+    /* Animal & Letter Pop-In */
+    .animal-reveal,
+    .letter-reveal {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+    .medallion-btn:not(.revealed) .animal-reveal {
+      transform: translateY(14px) scale(0.78);
+      opacity: 0;
+    }
+    .medallion-btn.revealed .animal-reveal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .medallion-btn:not(.revealed) .letter-reveal {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    .medallion-btn.revealed .letter-reveal {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Golden Vine Line Draw */
+    .vine-line {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Grand Reveal Bloom */
+    @keyframes revealBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-bloom {
+      animation: revealBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FDFBF7; }
+    ::-webkit-scrollbar-thumb { background: rgba(127, 166, 136, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-peach/40 selection:text-forest">
+
+  <!-- Full-Screen Animated Jungle Canvas (Pollen, Leaves, Fireflies, Petals & Butterflies) -->
+  <canvas id="jungle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Floating Top Utility Bar: Sound Toggle + Share Surprise -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3.5 pointer-events-none">
+    <div class="pointer-events-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full jungle-card text-[11px] sm:text-xs font-bold tracking-[0.15em] uppercase text-forest">
+        <span>🌿</span>
+        <span class="hidden sm:inline">Jungle Reveal</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <!-- Sound Toggle -->
+      <button
+        id="sound-toggle"
+        type="button"
+        aria-label="Toggle jungle marimba sound"
+        class="flex items-center gap-1.5 px-3.5 py-2 rounded-full jungle-card text-xs font-semibold text-forest hover:border-sage transition-all shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-sage"
+      >
+        <svg id="icon-sound-on" class="w-4 h-4 text-sage-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="w-4 h-4 text-slate-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+
+      <!-- Share Surprise Button -->
+      <button
+        id="open-share-modal-btn"
+        type="button"
+        aria-label="Share this surprise"
+        class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest hover:bg-forest-deep text-cream text-xs font-semibold transition-all shadow-md hover:shadow-lg active:scale-95 focus:outline-none focus:ring-2 focus:ring-sage"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>Share Surprise</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Spoiler-Free Share Modal -->
+  <div
+    id="share-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/50 backdrop-blur-sm"
+  >
+    <div class="jungle-card bg-cream rounded-3xl w-full max-w-md p-6 sm:p-7 relative shadow-2xl border-2 border-sage/35">
+      <button
+        id="close-share-modal-btn"
+        type="button"
+        aria-label="Close share dialog"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-parchment hover:bg-sage-light text-forest flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-sage"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="inline-block text-2xl mb-1">🌿</span>
+        <h3 id="share-modal-title" class="font-display text-2xl font-semibold text-forest">
+          Share the Surprise
+        </h3>
+        <p class="text-xs sm:text-sm text-forest/75 mt-1 font-medium">
+          100% spoiler-free! Guests will only see a cute jungle teaser until they tap the leaves.
+        </p>
+      </div>
+
+      <!-- Editable Live URL Field -->
+      <div class="mb-4">
+        <label for="modal-share-url" class="block text-[11px] font-bold tracking-wider uppercase text-sage-dark mb-1.5">
+          Live Shareable URL (Editable)
+        </label>
+        <input
+          id="modal-share-url"
+          type="url"
+          class="share-url-input w-full px-3.5 py-2.5 rounded-xl bg-parchment/80 border border-sage/35 text-forest text-xs sm:text-sm font-medium focus:outline-none focus:border-forest focus:ring-2 focus:ring-sage/30"
+          placeholder="Paste your hosted link here..."
+        />
+      </div>
+
+      <!-- Share Action Buttons -->
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          data-share-action="whatsapp"
+          class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-sm hover:shadow active:scale-[0.98] transition-all"
+        >
+          <span>💬</span>
+          <span>Share on WhatsApp</span>
+        </button>
+
+        <button
+          type="button"
+          data-share-action="native"
+          class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-forest hover:bg-forest-deep text-cream font-semibold text-sm shadow-sm hover:shadow active:scale-[0.98] transition-all"
+        >
+          <span>📤</span>
+          <span>Share via Device</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            data-share-action="copy-link"
+            class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-parchment hover:bg-sage-light/70 border border-sage/35 text-forest font-semibold text-xs sm:text-sm active:scale-[0.98] transition-all"
+          >
+            <span>🔗</span>
+            <span>Copy Link</span>
+          </button>
+
+          <button
+            type="button"
+            data-share-action="copy-invite"
+            class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-parchment hover:bg-gold-light/70 border border-gold/40 text-forest font-semibold text-xs sm:text-sm active:scale-[0.98] transition-all"
+          >
+            <span>✉️</span>
+            <span>Copy WhatsApp Msg</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-forest text-cream text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4 flex items-center gap-2 whitespace-nowrap"
+  >
+    <span>🌿</span>
+    <span id="toast-message">Ready to share!</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
+
+    <!-- ==================== SECTION 1: INTERACTIVE JUNGLE CANOPY REVEAL STAGE ==================== -->
+    <section id="canopy-hero" class="text-center flex flex-col items-center">
+      <!-- Top Decorative Botanical Sprig -->
+      <div class="mb-3 opacity-90">
+        <svg class="w-12 h-8 text-sage-dark mx-auto" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+          <path d="M12 30 Q40 10 68 30" stroke="#D4A359" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="28" cy="20" rx="9" ry="4.5" transform="rotate(-25 28 20)" fill="#7FA688"/>
+          <ellipse cx="52" cy="20" rx="9" ry="4.5" transform="rotate(25 52 20)" fill="#7FA688"/>
+          <circle cx="40" cy="14" r="4.5" fill="#F4C2B8"/>
+          <circle cx="40" cy="14" r="1.8" fill="#D4A359"/>
+        </svg>
+      </div>
+
+      <!-- Teaser Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-light/70 border border-sage/30 text-forest text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-4">
+        <span class="w-2 h-2 rounded-full bg-peach-deep animate-pulse"></span>
+        <span>4th September 2026 &bull; Gokul Ashtami</span>
+      </div>
+
+      <!-- Hero Headline -->
+      <h1 class="font-display text-3xl sm:text-5xl font-semibold text-forest tracking-tight leading-tight max-w-2xl mb-3">
+        Our Little Cub Has a Name!
+      </h1>
+
+      <!-- Hero Subtitle -->
+      <p class="text-sm sm:text-base text-forest/80 max-w-lg leading-relaxed mb-5 font-medium">
+        Tap each swaying jungle leaf to meet her little friends and reveal her name.
+      </p>
+
+      <!-- Progress Indicator -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parchment border border-gold/35 text-xs font-bold text-forest/85 mb-6">
+        <span>🍃</span>
+        <span><span id="opened-count">0</span> of 6 leaves opened</span>
+      </div>
+
+      <!-- Interactive Canopy Stage (Golden Vine SVG + 6 Medallions) -->
+      <div class="relative w-full max-w-3xl mx-auto mb-6">
+        <!-- Connecting Golden Vine SVG (Desktop/Tablet Constellation-style Arc) -->
+        <svg id="vine-svg" class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 720 360" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Dotted guide vine & glowing active vine segments injected by JS -->
+        </svg>
+
+        <!-- 6 Interactive Leaf-and-Animal Medallions -->
+        <div id="canopy-grid" class="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-7">
+          <!-- Medallions injected dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Subtle "Reveal All Leaves 🌿" Helper -->
+      <div id="reveal-all-wrap" class="transition-all duration-500">
+        <button
+          id="reveal-all-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-parchment hover:bg-gold-light/70 border border-gold/45 text-forest font-semibold text-sm transition-all shadow-sm hover:shadow active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold"
+        >
+          <span>Reveal All Leaves</span>
+          <span>🌿</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTIONS 2, 3 & 4 (Unlock smoothly after all 6 open) ==================== -->
+    <div id="post-reveal-content" class="hidden opacity-0 transition-opacity duration-700 mt-12 sm:mt-16 space-y-12 sm:space-y-16">
+
+      <!-- SECTION 2: GRAND NAME REVEAL & ARRIVAL DETAILS -->
+      <section id="grand-reveal-section" class="space-y-8">
+        <!-- Botanical Wreath & Name Showcase -->
+        <div class="jungle-card rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+          <p class="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-sage-dark mb-4">
+            Welcome to the World
+          </p>
+
+          <!-- Botanical Floral & Leaf Wreath Framing Kaavya -->
+          <div class="relative inline-flex flex-col items-center justify-center py-6 px-6 sm:px-16 my-1">
+            <!-- Left Wreath Arc SVG -->
+            <svg class="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 w-16 h-44 pointer-events-none" viewBox="0 0 70 190" fill="none" aria-hidden="true">
+              <path d="M56 14 C 14 58, 14 132, 56 176" stroke="#D4A359" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="26" cy="48" rx="13" ry="6" transform="rotate(-35 26 48)" fill="#7FA688"/>
+              <ellipse cx="18" cy="95" rx="14" ry="6.5" transform="rotate(-6 18 95)" fill="#234232"/>
+              <ellipse cx="26" cy="142" rx="13" ry="6" transform="rotate(35 26 142)" fill="#7FA688"/>
+              <circle cx="44" cy="28" r="6.5" fill="#F4C2B8"/>
+              <circle cx="44" cy="28" r="2.2" fill="#D4A359"/>
+              <circle cx="44" cy="162" r="6.5" fill="#F4C2B8"/>
+              <circle cx="44" cy="162" r="2.2" fill="#D4A359"/>
+            </svg>
+
+            <h2 class="font-display text-5xl sm:text-7xl font-bold text-forest tracking-tight leading-none">
+              Kaavya
+            </h2>
+            <p class="font-devanagari text-3xl sm:text-4xl font-semibold text-peach-deep mt-2 tracking-wide">
+              काव्या
+            </p>
+
+            <!-- Right Wreath Arc SVG -->
+            <svg class="hidden sm:block absolute right-0 top-1/2 -translate-y-1/2 w-16 h-44 pointer-events-none" viewBox="0 0 70 190" fill="none" aria-hidden="true">
+              <path d="M14 14 C 56 58, 56 132, 14 176" stroke="#D4A359" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="44" cy="48" rx="13" ry="6" transform="rotate(35 44 48)" fill="#7FA688"/>
+              <ellipse cx="52" cy="95" rx="14" ry="6.5" transform="rotate(6 52 95)" fill="#234232"/>
+              <ellipse cx="44" cy="142" rx="13" ry="6" transform="rotate(-35 44 142)" fill="#7FA688"/>
+              <circle cx="26" cy="28" r="6.5" fill="#F4C2B8"/>
+              <circle cx="26" cy="28" r="2.2" fill="#D4A359"/>
+              <circle cx="26" cy="162" r="6.5" fill="#F4C2B8"/>
+              <circle cx="26" cy="162" r="2.2" fill="#D4A359"/>
+            </svg>
+          </div>
+
+          <!-- Poetic Meaning Card -->
+          <div class="max-w-lg mx-auto mt-5 bg-parchment/85 border border-gold/30 rounded-2xl px-6 py-5">
+            <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-gold-deep mb-1.5">
+              “Poetry in Motion”
+            </p>
+            <p class="font-display italic text-lg sm:text-xl text-forest leading-relaxed">
+              A living poem of grace, wisdom, and creativity — our sweetest verse written in love.
+            </p>
+          </div>
+        </div>
+
+        <!-- Birth Details Grid (3 Elegant Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Date -->
+          <div class="jungle-card rounded-2xl p-6 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-sage-light/80 flex items-center justify-center mb-3 text-forest">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-sage-dark mb-1">Birthdate</span>
+            <p class="font-display text-lg font-semibold text-forest">Friday, 4th September 2026</p>
+          </div>
+
+          <!-- Time -->
+          <div class="jungle-card rounded-2xl p-6 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-gold-light/80 flex items-center justify-center mb-3 text-gold-deep">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"></path>
+                <path d="M4.93 10.93l2.83 2.83"></path>
+                <path d="M19.07 10.93l-2.83 2.83"></path>
+                <path d="M2 18h20"></path>
+                <path d="M7 18a5 5 0 0 1 10 0"></path>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-sage-dark mb-1">Birth Time</span>
+            <p class="font-display text-lg font-semibold text-forest">4:28 AM</p>
+            <span class="text-xs text-forest/65 font-medium mt-0.5">At the quiet magic of dawn</span>
+          </div>
+
+          <!-- Occasion -->
+          <div class="jungle-card rounded-2xl p-6 text-center flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-peach-light flex items-center justify-center mb-3 text-forest">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22V12"></path>
+                <path d="M12 12C8 12 6 8.5 7.5 5.5C9 2.5 15 2.5 16.5 5.5C18 8.5 16 12 12 12Z" fill="#7FA688" fill-opacity="0.35"/>
+                <circle cx="12" cy="7.5" r="2" fill="#D4A359" stroke="none"/>
+                <path d="M4 19l16-4" stroke="#B08038" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-sage-dark mb-1">Occasion</span>
+            <p class="font-display text-lg font-semibold text-forest">Gokul Ashtami</p>
+            <span class="text-xs text-forest/65 font-medium mt-0.5">Blessed arrival</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BABY NICKNAMES -->
+      <section aria-labelledby="nicknames-title" class="max-w-3xl mx-auto">
+        <div class="text-center mb-6">
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-sage-dark mb-1">Little names, big love</p>
+          <h3 id="nicknames-title" class="font-display text-2xl sm:text-3xl font-semibold text-forest mb-2">
+            Our Little Nicknames
+          </h3>
+          <p class="text-sm sm:text-base text-forest/75 max-w-md mx-auto font-medium">
+            Each nickname has a little story. Tap one to see why it stuck.
+          </p>
+        </div>
+        <div id="nickname-chips" class="flex flex-wrap justify-center gap-3" role="group" aria-label="Baby nicknames">
+          <!-- Nickname buttons are populated from the nickname list below. -->
+        </div>
+        <div class="jungle-card rounded-2xl px-5 py-5 sm:px-7 sm:py-6 mt-5 max-w-2xl mx-auto text-center min-h-28">
+          <span class="text-2xl" aria-hidden="true">🌸</span>
+          <p id="nickname-note" class="font-display italic text-base sm:text-lg text-forest/85 mt-2 transition-all duration-300" aria-live="polite">
+            Choose a nickname to hear its little story.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DOWNLOADABLE KEEPSAKE CARD & COMPACT SHARE CARD -->
+      <footer class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Download Keepsake Card -->
+        <div class="jungle-card rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-between">
+          <div>
+            <span class="inline-block text-2xl mb-2">🎨</span>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold text-forest mb-2">
+              Keepsake Card
+            </h3>
+            <p class="text-sm text-forest/75 font-medium mb-6">
+              Save a high-resolution botanical portrait card of Kaavya’s name and birth details.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full justify-center">
+            <button
+              id="download-card-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-forest to-sage-dark text-cream font-semibold text-sm shadow-md hover:shadow-lg active:scale-95 transition-all"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Keepsake Card</span>
+            </button>
+            <button
+              id="replay-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-parchment hover:bg-sage-light/70 border border-sage/35 text-forest font-semibold text-sm active:scale-95 transition-all"
+            >
+              <span>↺ Replay</span>
+            </button>
+          </div>
+          <div class="mt-6 pt-5 border-t border-sage/20 w-full text-center">
+            <p class="text-xs font-bold tracking-[0.16em] uppercase text-sage-dark mb-3">Or scan to open the surprise</p>
+            <div id="share-qr" class="inline-flex min-h-[176px] min-w-[176px] items-center justify-center rounded-2xl border border-sage/30 bg-white p-3 shadow-sm" role="img" aria-label="QR code linking to the shareable page"></div>
+            <p id="share-qr-note" class="mt-2 text-[11px] text-forest/60" aria-live="polite">QR code for this page</p>
+          </div>
+        </div>
+
+        <!-- Compact Share the Surprise Card -->
+        <div class="jungle-card rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-between">
+          <div>
+            <span class="inline-block text-2xl mb-2">🌿</span>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold text-forest mb-2">
+              Share the Surprise
+            </h3>
+            <p class="text-sm text-forest/75 font-medium mb-6">
+              Send this spoiler-free jungle reveal to family &amp; friends so they can play too!
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full justify-center">
+            <button
+              type="button"
+              data-share-action="whatsapp"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-sm hover:shadow active:scale-95 transition-all"
+            >
+              <span>💬</span>
+              <span>Share on WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              data-share-action="copy-link"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-parchment hover:bg-sage-light/70 border border-sage/35 text-forest font-semibold text-sm active:scale-95 transition-all"
+            >
+              <span>🔗</span>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <p class="text-center text-xs text-forest/55 font-semibold tracking-widest uppercase pt-2">
+        Made with love for Kaavya &bull; 4th September 2026
+      </p>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * OUR LITTLE JUNGLE CUB — INTERACTIVE STORYBOOK NAME REVEAL
+     * ============================================================================
+     * 1. Animated HTML5 Canvas (Golden pollen, drifting leaves, fireflies, petals & butterflies)
+     * 2. Web Audio API Warm Marimba / Kalimba Chimes + Celebratory Chord
+     * 3. 6 Interactive Leaf-and-Animal Medallions connected by a Golden Vine SVG
+     * 4. Tap-to-reveal baby nicknames with marimba notes
+     * 5. Offscreen Canvas (1080x1350 PNG) Jungle Keepsake Card Generator
+     * 6. Spoiler-Free Share Modal & WhatsApp / Web Share / Clipboard Actions
+     */
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------------
+       * 1. MEDALLION DATA: 6 LETTERS + CUSTOM INLINE SVG BABY ANIMALS + LEAVES
+       * -------------------------------------------------------------------------- */
+      const MEDALLIONS = [
+        {
+          letter: 'K',
+          animal: 'Baby Elephant',
+          leafType: 'Monstera',
+          tint: 'bg-[#EEF5EF]',
+          leafColor1: '#5B8164',
+          leafColor2: '#7FA688',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <ellipse cx="22" cy="52" rx="16" ry="20" fill="#A9B8C2"/>
+              <ellipse cx="23" cy="54" rx="10" ry="13" fill="#F4C2B8"/>
+              <ellipse cx="78" cy="52" rx="16" ry="20" fill="#A9B8C2"/>
+              <ellipse cx="77" cy="54" rx="10" ry="13" fill="#F4C2B8"/>
+              <circle cx="50" cy="52" r="25" fill="#C2D0D8"/>
+              <circle cx="34" cy="58" r="4.2" fill="#F4C2B8" opacity="0.8"/>
+              <circle cx="66" cy="58" r="4.2" fill="#F4C2B8" opacity="0.8"/>
+              <circle cx="39" cy="48" r="3.2" fill="#234232"/>
+              <circle cx="40" cy="47" r="1" fill="#FFF"/>
+              <circle cx="61" cy="48" r="3.2" fill="#234232"/>
+              <circle cx="62" cy="47" r="1" fill="#FFF"/>
+              <path d="M50 56 C 50 70, 56 76, 62 72" stroke="#9EB0BA" stroke-width="8" stroke-linecap="round"/>
+              <path d="M48 27 Q50 19 54 26" stroke="#8C9FA9" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          letter: 'A',
+          animal: 'Baby Giraffe',
+          leafType: 'Palm',
+          tint: 'bg-[#FCF5E6]',
+          leafColor1: '#6B9173',
+          leafColor2: '#8EB396',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <line x1="38" y1="30" x2="34" y2="18" stroke="#D4A359" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="33" cy="17" r="4.5" fill="#B08038"/>
+              <line x1="62" y1="30" x2="66" y2="18" stroke="#D4A359" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="67" cy="17" r="4.5" fill="#B08038"/>
+              <ellipse cx="24" cy="38" rx="9" ry="5" transform="rotate(-25 24 38)" fill="#F3C978"/>
+              <ellipse cx="76" cy="38" rx="9" ry="5" transform="rotate(25 76 38)" fill="#F3C978"/>
+              <rect x="28" y="28" width="44" height="48" rx="22" fill="#F6D48A"/>
+              <circle cx="37" cy="37" r="3.8" fill="#D4A359" opacity="0.65"/>
+              <circle cx="64" cy="40" r="3.5" fill="#D4A359" opacity="0.65"/>
+              <ellipse cx="50" cy="64" rx="18" ry="13" fill="#FDF3DF"/>
+              <circle cx="43" cy="62" r="2" fill="#B08038"/>
+              <circle cx="57" cy="62" r="2" fill="#B08038"/>
+              <path d="M45 68 Q50 72 55 68" stroke="#B08038" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="40" cy="49" r="3.2" fill="#234232"/>
+              <circle cx="41" cy="48" r="1" fill="#FFF"/>
+              <circle cx="60" cy="49" r="3.2" fill="#234232"/>
+              <circle cx="61" cy="48" r="1" fill="#FFF"/>
+            </svg>`
+        },
+        {
+          letter: 'A',
+          animal: 'Lion Cub',
+          leafType: 'Fern',
+          tint: 'bg-[#FCF0EC]',
+          leafColor1: '#4E7558',
+          leafColor2: '#7FA688',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="52" r="31" fill="#D98F54"/>
+              <circle cx="28" cy="30" r="8" fill="#EBB46B"/>
+              <circle cx="28" cy="30" r="4.5" fill="#F4C2B8"/>
+              <circle cx="72" cy="30" r="8" fill="#EBB46B"/>
+              <circle cx="72" cy="30" r="4.5" fill="#F4C2B8"/>
+              <circle cx="50" cy="53" r="23" fill="#F5C982"/>
+              <circle cx="35" cy="58" r="4" fill="#F4C2B8" opacity="0.8"/>
+              <circle cx="65" cy="58" r="4" fill="#F4C2B8" opacity="0.8"/>
+              <circle cx="41" cy="49" r="3.2" fill="#234232"/>
+              <circle cx="42" cy="48" r="1" fill="#FFF"/>
+              <circle cx="59" cy="49" r="3.2" fill="#234232"/>
+              <circle cx="60" cy="48" r="1" fill="#FFF"/>
+              <polygon points="46,56 54,56 50,61" fill="#9C572E"/>
+              <path d="M44 64 Q50 69 56 64" stroke="#9C572E" stroke-width="2" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          letter: 'V',
+          animal: 'Baby Koala',
+          leafType: 'Eucalyptus',
+          tint: 'bg-[#F0F4F2]',
+          leafColor1: '#5F8773',
+          leafColor2: '#86AD98',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <circle cx="24" cy="44" r="14" fill="#9FA8A3"/>
+              <circle cx="25" cy="45" r="8" fill="#F6DFDA"/>
+              <circle cx="76" cy="44" r="14" fill="#9FA8A3"/>
+              <circle cx="75" cy="45" r="8" fill="#F6DFDA"/>
+              <circle cx="50" cy="54" r="25" fill="#B8C1BC"/>
+              <circle cx="34" cy="60" r="4" fill="#F4C2B8" opacity="0.75"/>
+              <circle cx="66" cy="60" r="4" fill="#F4C2B8" opacity="0.75"/>
+              <circle cx="39" cy="51" r="3.2" fill="#234232"/>
+              <circle cx="40" cy="50" r="1" fill="#FFF"/>
+              <circle cx="61" cy="51" r="3.2" fill="#234232"/>
+              <circle cx="62" cy="50" r="1" fill="#FFF"/>
+              <ellipse cx="50" cy="57" rx="5.5" ry="7.5" fill="#4A5550"/>
+              <path d="M46 67 Q50 70 54 67" stroke="#4A5550" stroke-width="2" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          letter: 'Y',
+          animal: 'Baby Monkey',
+          leafType: 'Banana',
+          tint: 'bg-[#F7F1E8]',
+          leafColor1: '#5B8164',
+          leafColor2: '#7FA688',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <circle cx="22" cy="50" r="10" fill="#A67452"/>
+              <circle cx="22" cy="50" r="5.5" fill="#F2D4BA"/>
+              <circle cx="78" cy="50" r="10" fill="#A67452"/>
+              <circle cx="78" cy="50" r="5.5" fill="#F2D4BA"/>
+              <circle cx="50" cy="52" r="26" fill="#A67452"/>
+              <circle cx="41" cy="48" r="11" fill="#F5DBC3"/>
+              <circle cx="59" cy="48" r="11" fill="#F5DBC3"/>
+              <ellipse cx="50" cy="61" rx="19" ry="13" fill="#F5DBC3"/>
+              <circle cx="41" cy="48" r="3.2" fill="#234232"/>
+              <circle cx="42" cy="47" r="1" fill="#FFF"/>
+              <circle cx="59" cy="48" r="3.2" fill="#234232"/>
+              <circle cx="60" cy="47" r="1" fill="#FFF"/>
+              <circle cx="34" cy="58" r="3.5" fill="#F4C2B8" opacity="0.8"/>
+              <circle cx="66" cy="58" r="3.5" fill="#F4C2B8" opacity="0.8"/>
+              <path d="M43 62 Q50 68 57 62" stroke="#7A5035" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          letter: 'A',
+          animal: 'Baby Toucan',
+          leafType: 'Hibiscus',
+          tint: 'bg-[#EEF6F2]',
+          leafColor1: '#497053',
+          leafColor2: '#7FA688',
+          animalSvg: `
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none">
+              <ellipse cx="44" cy="58" rx="22" ry="25" fill="#234232"/>
+              <ellipse cx="48" cy="58" rx="14" ry="17" fill="#F6D48A"/>
+              <path d="M56 42 C 78 40, 86 50, 82 58 C 72 58, 60 56, 56 54 Z" fill="#D4A359"/>
+              <path d="M74 44 C 82 46, 85 52, 82 58 L 72 57 Z" fill="#F4C2B8"/>
+              <circle cx="48" cy="46" r="5" fill="#FDFBF7"/>
+              <circle cx="49" cy="46" r="2.6" fill="#234232"/>
+              <circle cx="50" cy="45" r="0.9" fill="#FFF"/>
+              <path d="M26 56 C 24 72, 36 80, 42 74 C 42 64, 34 56, 26 56 Z" fill="#172E22"/>
+            </svg>`
+        }
+      ];
+
+      // Ascending pentatonic marimba/kalimba frequencies (Hz)
+      const MARIMBA_NOTES = [392.00, 440.00, 493.88, 587.33, 659.25, 783.99];
+
+      let opened = new Array(MEDALLIONS.length).fill(false);
+      let isRevealed = false;
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      /* --------------------------------------------------------------------------
+       * 2. TOAST NOTIFICATION (No alert())
+       * -------------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+      }
+
+      /* --------------------------------------------------------------------------
+       * 3. WEB AUDIO API — GENTLE MARIMBA / KALIMBA CHIMES
+       * -------------------------------------------------------------------------- */
+      function initAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playMarimba(freq, duration = 0.8, volume = 0.15) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 4, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          overGain.gain.setValueAtTime(0.001, now);
+          overGain.gain.exponentialRampToValueAtTime(volume * 0.16, now + 0.01);
+          overGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.14);
+
+          osc.connect(gain);
+          overtone.connect(overGain);
+          gain.connect(audioCtx.destination);
+          overGain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration + 0.05);
+          overtone.stop(now + 0.18);
+        } catch (e) {}
+      }
+
+      function playCelebrationChord() {
+        if (!soundEnabled) return;
+        [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+          setTimeout(() => playMarimba(f, 1.4, 0.13), i * 110);
+        });
+      }
+
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const iconSoundOn = document.getElementById('icon-sound-on');
+      const iconSoundOff = document.getElementById('icon-sound-off');
+      const soundLabel = document.getElementById('sound-label');
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        iconSoundOn.classList.toggle('hidden', !soundEnabled);
+        iconSoundOff.classList.toggle('hidden', soundEnabled);
+        soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+        if (soundEnabled) playMarimba(587.33, 0.5, 0.1);
+      });
+
+      /* --------------------------------------------------------------------------
+       * 4. ANIMATED JUNGLE CANVAS (POLLEN, FIREFLIES, LEAVES & CELEBRATION BURSTS)
+       * -------------------------------------------------------------------------- */
+      const canvas = document.getElementById('jungle-canvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0;
+      let ch = 0;
+      let ambientMotes = [];
+      let burstParticles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initAmbientMotes();
+      }
+
+      function initAmbientMotes() {
+        const count = Math.min(Math.floor((cw * ch) / 18000), 55);
+        ambientMotes = [];
+        for (let i = 0; i < count; i++) {
+          const isLeaf = i % 7 === 0;
+          ambientMotes.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: isLeaf ? 5 + Math.random() * 4 : 1.5 + Math.random() * 2.5,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: isLeaf ? 0.2 + Math.random() * 0.25 : -(0.12 + Math.random() * 0.2),
+            phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.015,
+            isLeaf,
+            color: isLeaf ? '127, 166, 136' : '212, 163, 89'
+          });
+        }
+      }
+
+      function spawnBurst(x, y, count = 20, withButterflies = false) {
+        const palette = ['#F4C2B8', '#D4A359', '#7FA688', '#FCEAE6', '#F5E4C3'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.2 + 1.1;
+          const isButterfly = withButterflies && i % 6 === 0;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.4,
+            size: isButterfly ? 9 + Math.random() * 4 : 4 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.14,
+            wingPhase: Math.random() * Math.PI * 2,
+            life: 1.0,
+            decay: isButterfly ? 0.0075 : 0.013 + Math.random() * 0.01,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            type: isButterfly ? 'butterfly' : (Math.random() < 0.45 ? 'sparkle' : 'petal')
+          });
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Ambient golden pollen, fireflies & drifting leaves
+        for (let i = 0; i < ambientMotes.length; i++) {
+          const m = ambientMotes[i];
+          m.phase += 0.02;
+          m.x += m.vx + Math.sin(m.phase) * 0.18;
+          m.y += m.vy;
+          m.rot += m.vRot;
+
+          if (m.y < -20) { m.y = ch + 15; m.x = Math.random() * cw; }
+          if (m.y > ch + 20) { m.y = -15; m.x = Math.random() * cw; }
+          if (m.x < -20) m.x = cw + 15;
+          if (m.x > cw + 20) m.x = -15;
+
+          const alpha = m.isLeaf ? 0.25 : 0.25 + (Math.sin(m.phase) + 1) * 0.25;
+          ctx.save();
+          ctx.translate(m.x, m.y);
+          ctx.rotate(m.rot);
+          ctx.fillStyle = `rgba(${m.color}, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          if (m.isLeaf) {
+            ctx.ellipse(0, 0, m.r, m.r * 0.45, 0, 0, Math.PI * 2);
+          } else {
+            ctx.arc(0, 0, m.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Celebratory petals, sparkles & butterflies
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy += p.type === 'butterfly' ? -0.014 : 0.05;
+          p.rot += p.vRot;
+          p.wingPhase += 0.28;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+
+          if (p.type === 'petal') {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            const s = p.size;
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.quadraticCurveTo(0, 0, s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s);
+            ctx.quadraticCurveTo(0, 0, -s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s);
+            ctx.fill();
+          } else {
+            const flap = Math.abs(Math.sin(p.wingPhase)) * 0.75 + 0.25;
+            const s = p.size;
+            ctx.beginPath();
+            ctx.ellipse(-s * 0.45 * flap, -s * 0.2, s * 0.6 * flap, s * 0.45, -0.3, 0, Math.PI * 2);
+            ctx.ellipse(s * 0.45 * flap, -s * 0.2, s * 0.6 * flap, s * 0.45, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* --------------------------------------------------------------------------
+       * 5. INTERACTIVE JUNGLE CANOPY & GOLDEN VINE CONSTELLATION
+       * -------------------------------------------------------------------------- */
+      const vineSvg = document.getElementById('vine-svg');
+      const canopyGrid = document.getElementById('canopy-grid');
+      const openedCountEl = document.getElementById('opened-count');
+      const revealAllWrap = document.getElementById('reveal-all-wrap');
+      const revealAllBtn = document.getElementById('reveal-all-btn');
+      const postRevealContent = document.getElementById('post-reveal-content');
+      const grandRevealSection = document.getElementById('grand-reveal-section');
+
+      // Centers of the 3x2 grid in 720x360 viewBox for the connecting golden vine
+      const VINE_PTS = [
+        { x: 120, y: 90 },
+        { x: 360, y: 90 },
+        { x: 600, y: 90 },
+        { x: 120, y: 270 },
+        { x: 360, y: 270 },
+        { x: 600, y: 270 }
+      ];
+
+      function buildCanopy() {
+        vineSvg.innerHTML = '';
+        canopyGrid.innerHTML = '';
+
+        // 1. Build connecting Golden Vine segments (0-1, 1-2, 2-3, 3-4, 4-5)
+        for (let i = 0; i < VINE_PTS.length - 1; i++) {
+          const p1 = VINE_PTS[i];
+          const p2 = VINE_PTS[i + 1];
+          const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+
+          const guide = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          guide.setAttribute('x1', p1.x);
+          guide.setAttribute('y1', p1.y);
+          guide.setAttribute('x2', p2.x);
+          guide.setAttribute('y2', p2.y);
+          guide.setAttribute('stroke', 'rgba(212, 163, 89, 0.32)');
+          guide.setAttribute('stroke-width', '2');
+          guide.setAttribute('stroke-dasharray', '5 7');
+          vineSvg.appendChild(guide);
+
+          const active = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          active.setAttribute('id', `vine-seg-${i}`);
+          active.setAttribute('x1', p1.x);
+          active.setAttribute('y1', p1.y);
+          active.setAttribute('x2', p2.x);
+          active.setAttribute('y2', p2.y);
+          active.setAttribute('stroke', '#D4A359');
+          active.setAttribute('stroke-width', '3');
+          active.setAttribute('stroke-dasharray', len);
+          active.setAttribute('stroke-dashoffset', len);
+          active.classList.add('vine-line');
+          vineSvg.appendChild(active);
+        }
+
+        // 2. Build 6 Leaf-and-Animal Medallions
+        MEDALLIONS.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `medallion-${idx}`;
+          btn.setAttribute('aria-label', `Tap ${item.leafType} leaf ${idx + 1} to reveal letter`);
+          btn.className = `medallion-btn relative h-40 sm:h-44 rounded-3xl ${item.tint} border-2 border-sage/30 overflow-hidden shadow-sm hover:shadow-md hover:border-gold/60 transition-all focus:outline-none focus:ring-2 focus:ring-sage cursor-pointer group`;
+
+          btn.innerHTML = `
+            <!-- Revealed Animal & Golden Letter Underneath -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-3">
+              <div class="animal-reveal mb-1">
+                ${item.animalSvg}
+              </div>
+              <div class="letter-reveal inline-flex items-center justify-center w-10 h-10 rounded-full bg-forest text-gold-light font-display text-2xl font-bold shadow-md border border-gold/50">
+                ${item.letter}
+              </div>
+            </div>
+
+            <!-- Left Parting Leaf Cover -->
+            <div class="medallion-cover-left absolute inset-y-0 left-0 w-3/5 pointer-events-none">
+              <svg class="w-full h-full animate-sway" style="animation-delay: ${idx * 0.35}s;" viewBox="0 0 120 160" preserveAspectRatio="none" fill="none">
+                <path d="M-10 -10 C 65 0, 115 45, 108 90 C 102 135, 55 165, -10 170 Z" fill="${item.leafColor1}"/>
+                <path d="M-5 80 C 35 76, 72 68, 98 55" stroke="#FDFBF7" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+                <path d="M25 76 L 45 45 M 52 70 L 68 42 M 38 78 L 62 112" stroke="#FDFBF7" stroke-width="1.5" stroke-opacity="0.28" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Right Parting Leaf Cover -->
+            <div class="medallion-cover-right absolute inset-y-0 right-0 w-3/5 pointer-events-none">
+              <svg class="w-full h-full animate-sway" style="animation-delay: ${idx * 0.35 + 0.3}s;" viewBox="0 0 120 160" preserveAspectRatio="none" fill="none">
+                <path d="M130 -10 C 55 5, 12 48, 16 92 C 20 135, 65 165, 130 170 Z" fill="${item.leafColor2}"/>
+                <path d="M125 82 C 85 78, 48 70, 24 58" stroke="#FDFBF7" stroke-width="2" stroke-opacity="0.4" stroke-linecap="round"/>
+                <path d="M95 78 L 75 48 M 68 72 L 52 44 M 82 80 L 58 114" stroke="#FDFBF7" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Tap Prompt Badge -->
+            <div class="tap-hint absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-all duration-300">
+              <span class="w-9 h-9 rounded-full bg-cream/95 text-forest font-display font-bold text-base flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform border border-gold/40">
+                ${idx + 1}
+              </span>
+              <span class="mt-1.5 text-[11px] font-bold tracking-wider uppercase text-cream drop-shadow">
+                ${item.leafType}
+              </span>
+            </div>
+          `;
+
+          btn.addEventListener('click', () => openMedallion(idx, btn));
+          canopyGrid.appendChild(btn);
+        });
+      }
+
+      function openMedallion(idx, btnEl) {
+        if (opened[idx]) return;
+        opened[idx] = true;
+        btnEl.classList.add('revealed');
+
+        const totalOpened = opened.filter(Boolean).length;
+        openedCountEl.textContent = totalOpened;
+
+        playMarimba(MARIMBA_NOTES[totalOpened - 1] || 783.99);
+
+        const rect = btnEl.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, false);
+
+        // Light up any connecting golden vine segments whose endpoints are both opened
+        for (let i = 0; i < VINE_PTS.length - 1; i++) {
+          if (opened[i] && opened[i + 1]) {
+            const seg = document.getElementById(`vine-seg-${i}`);
+            if (seg) seg.setAttribute('stroke-dashoffset', '0');
+          }
+        }
+
+        if (totalOpened === MEDALLIONS.length && !isRevealed) {
+          triggerGrandReveal();
+        }
+      }
+
+      function triggerGrandReveal() {
+        isRevealed = true;
+        revealAllWrap.classList.add('opacity-0', 'pointer-events-none', 'h-0', 'overflow-hidden');
+
+        setTimeout(() => {
+          playCelebrationChord();
+          spawnBurst(cw * 0.5, ch * 0.4, 55, true);
+          spawnBurst(cw * 0.25, ch * 0.35, 30, true);
+          spawnBurst(cw * 0.75, ch * 0.35, 30, true);
+
+          postRevealContent.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            postRevealContent.classList.remove('opacity-0');
+            postRevealContent.classList.add('opacity-100');
+            grandRevealSection.classList.add('animate-bloom');
+          });
+
+          setTimeout(() => {
+            grandRevealSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 350);
+        }, 380);
+      }
+
+      revealAllBtn.addEventListener('click', () => {
+        revealAllBtn.disabled = true;
+        let delay = 0;
+        MEDALLIONS.forEach((_, idx) => {
+          if (!opened[idx]) {
+            const el = document.getElementById(`medallion-${idx}`);
+            setTimeout(() => openMedallion(idx, el), delay);
+            delay += 220;
+          }
+        });
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', () => {
+        opened = new Array(MEDALLIONS.length).fill(false);
+        isRevealed = false;
+        openedCountEl.textContent = '0';
+        revealAllBtn.disabled = false;
+
+        revealAllWrap.classList.remove('opacity-0', 'pointer-events-none', 'h-0', 'overflow-hidden');
+        postRevealContent.classList.add('opacity-0');
+        setTimeout(() => {
+          postRevealContent.classList.add('hidden');
+          grandRevealSection.classList.remove('animate-bloom');
+        }, 350);
+
+        buildCanopy();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* --------------------------------------------------------------------------
+       * 6. BABY NICKNAMES (TAP A CHIP TO REVEAL ITS NOTE)
+       * -------------------------------------------------------------------------- */
+      // Copied from the nickname feature in index.html. Edit these names and notes.
+      const BABY_NICKNAMES = [
+        { name: 'Ami', note: 'Our sunny little ray.' },
+        { name: 'Mimi', note: 'A snuggle-sized nickname.' },
+        { name: 'Bean', note: 'Tiny, mighty, and already in charge.' }
+      ];
+      const nicknameChips = document.getElementById('nickname-chips');
+      const nicknameNote = document.getElementById('nickname-note');
+      BABY_NICKNAMES.forEach((nickname, index) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'nickname-chip rounded-full px-5 py-2.5 border border-sage/45 bg-parchment text-forest font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-gold';
+        chip.textContent = nickname.name;
+        chip.setAttribute('aria-expanded', 'false');
+        chip.setAttribute('aria-controls', 'nickname-note');
+        chip.addEventListener('click', () => {
+          nicknameChips.querySelectorAll('button').forEach(button => {
+            button.classList.remove('bg-sage-light', 'scale-105', 'ring-2', 'ring-gold/50');
+            button.setAttribute('aria-expanded', 'false');
+          });
+          chip.classList.add('bg-sage-light', 'scale-105', 'ring-2', 'ring-gold/50');
+          chip.setAttribute('aria-expanded', 'true');
+          nicknameNote.classList.add('opacity-0', 'translate-y-1');
+          window.setTimeout(() => {
+            nicknameNote.textContent = nickname.note;
+            nicknameNote.classList.remove('opacity-0', 'translate-y-1');
+          }, 120);
+          playMarimba([659.25, 783.99, 880][index % 3], .65, .09);
+        });
+        nicknameChips.appendChild(chip);
+      });
+
+      /* --------------------------------------------------------------------------
+       * 7. OFFSCREEN CANVAS — DOWNLOADABLE KEEPSAKE CARD (1080x1350 PNG)
+       * -------------------------------------------------------------------------- */
+      document.getElementById('download-card-btn').addEventListener('click', () => {
+        try {
+          const cardCanvas = document.createElement('canvas');
+          const W = 1080;
+          const H = 1350;
+          cardCanvas.width = W;
+          cardCanvas.height = H;
+          const c = cardCanvas.getContext('2d');
+
+          // Background
+          c.fillStyle = '#FDFBF7';
+          c.fillRect(0, 0, W, H);
+
+          const g1 = c.createRadialGradient(180, 200, 20, 180, 200, 440);
+          g1.addColorStop(0, 'rgba(127, 166, 136, 0.22)');
+          g1.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          c.fillStyle = g1;
+          c.fillRect(0, 0, W, H);
+
+          const g2 = c.createRadialGradient(900, 1120, 20, 900, 1120, 460);
+          g2.addColorStop(0, 'rgba(244, 194, 184, 0.26)');
+          g2.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          c.fillStyle = g2;
+          c.fillRect(0, 0, W, H);
+
+          // Double Botanical Frame
+          c.strokeStyle = 'rgba(127, 166, 136, 0.55)';
+          c.lineWidth = 4;
+          c.strokeRect(48, 48, W - 96, H - 96);
+          c.strokeStyle = 'rgba(212, 163, 89, 0.45)';
+          c.lineWidth = 2;
+          c.strokeRect(66, 66, W - 132, H - 132);
+
+          // Corner Leaf Clusters
+          function drawCorner(cx, cy, fx, fy) {
+            c.save();
+            c.translate(cx, cy);
+            c.scale(fx, fy);
+            c.fillStyle = '#7FA688';
+            c.beginPath();
+            c.ellipse(75, 42, 55, 24, 0.35, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#234232';
+            c.beginPath();
+            c.ellipse(42, 88, 52, 22, 1.15, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#F4C2B8';
+            c.beginPath();
+            c.arc(98, 92, 16, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#D4A359';
+            c.beginPath();
+            c.arc(98, 92, 6, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+          drawCorner(48, 48, 1, 1);
+          drawCorner(W - 48, 48, -1, 1);
+          drawCorner(48, H - 48, 1, -1);
+          drawCorner(W - 48, H - 48, -1, -1);
+
+          // Header
+          c.textAlign = 'center';
+          c.fillStyle = '#5B8164';
+          c.font = '700 26px "Quicksand", sans-serif';
+          c.fillText('WELCOME TO OUR LITTLE JUNGLE', W / 2, 290);
+
+          // Name: Kaavya & काव्या
+          c.fillStyle = '#234232';
+          c.font = '700 132px "Playfair Display", Georgia, serif';
+          c.fillText('Kaavya', W / 2, 495);
+
+          c.fillStyle = '#D88D7F';
+          c.font = '600 64px "Noto Sans Devanagari", sans-serif';
+          c.fillText('काव्या', W / 2, 595);
+
+          // Gold Divider
+          c.strokeStyle = 'rgba(212, 163, 89, 0.7)';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(W * 0.32, 660);
+          c.lineTo(W * 0.68, 660);
+          c.stroke();
+
+          // Meaning
+          c.fillStyle = '#234232';
+          c.font = 'italic 38px "Playfair Display", Georgia, serif';
+          c.fillText('“Poetry in Motion”', W / 2, 745);
+          c.font = '500 30px "Quicksand", sans-serif';
+          c.fillStyle = '#5B8164';
+          c.fillText('A living poem of grace, wisdom & creativity', W / 2, 805);
+
+          // Birth Details Card
+          c.fillStyle = '#F6F0E4';
+          c.strokeStyle = 'rgba(127, 166, 136, 0.45)';
+          c.lineWidth = 2.5;
+          c.beginPath();
+          c.roundRect(140, 910, W - 280, 245, 32);
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = '#5B8164';
+          c.font = '700 24px "Quicksand", sans-serif';
+          c.fillText('HER ARRIVAL STORY', W / 2, 972);
+
+          c.fillStyle = '#234232';
+          c.font = '600 38px "Playfair Display", Georgia, serif';
+          c.fillText('Friday, 4th September 2026', W / 2, 1040);
+
+          c.fillStyle = '#D88D7F';
+          c.font = '700 32px "Quicksand", sans-serif';
+          c.fillText('4:28 AM  •  Gokul Ashtami', W / 2, 1105);
+
+          const link = document.createElement('a');
+          link.download = 'kaavya-jungle-keepsake.png';
+          link.href = cardCanvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showToast('Keepsake card downloaded! 🌿');
+        } catch (err) {
+          showToast('Unable to save card on this browser.');
+        }
+      });
+
+      /* --------------------------------------------------------------------------
+       * 8. SPOILER-FREE SHARE MODAL & ACTIONS
+       * -------------------------------------------------------------------------- */
+      const shareModal = document.getElementById('share-modal');
+      const openShareBtn = document.getElementById('open-share-modal-btn');
+      const closeShareBtn = document.getElementById('close-share-modal-btn');
+      const modalShareUrlInput = document.getElementById('modal-share-url');
+
+      modalShareUrlInput.value = window.location.href;
+
+      function getShareUrl() {
+        return modalShareUrlInput.value.trim() || window.location.href;
+      }
+
+      function drawShareQr() {
+        const target = document.getElementById('share-qr');
+        if (!target) return;
+        if (!window.QRCode) {
+          target.textContent = 'QR code unavailable';
+          document.getElementById('share-qr-note').textContent = 'Check your connection to load the QR library.';
+          return;
+        }
+        target.replaceChildren();
+        new QRCode(target, {
+          text: getShareUrl(),
+          width: 176,
+          height: 176,
+          colorDark: '#234232',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+      modalShareUrlInput.addEventListener('input', drawShareQr);
+
+      function getSpoilerFreeInvite() {
+        return `🌿 A little jungle surprise awaits! Our little cub finally has a name — tap the jungle leaves to unlock the surprise ✨\n\n${getShareUrl()}`;
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, 99999);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          if (ok) {
+            showToast(successMsg);
+          } else {
+            showToast('Please copy the link from the box.');
+          }
+        } catch (e) {
+          showToast('Please copy the link from the box.');
+        }
+      }
+
+      openShareBtn.addEventListener('click', () => {
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+      });
+
+      closeShareBtn.addEventListener('click', () => {
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      });
+
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) {
+          shareModal.classList.add('hidden');
+          shareModal.classList.remove('flex');
+        }
+      });
+
+      document.querySelectorAll('[data-share-action]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const action = btn.getAttribute('data-share-action');
+          const url = getShareUrl();
+          const invite = getSpoilerFreeInvite();
+
+          if (action === 'whatsapp') {
+            window.open(`https://wa.me/?text=${encodeURIComponent(invite)}`, '_blank', 'noopener,noreferrer');
+          } else if (action === 'native') {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: 'A Little Jungle Surprise 🌿',
+                  text: 'Our little cub finally has a name! Tap the jungle leaves to unlock the surprise.',
+                  url
+                });
+              } catch (e) {}
+            } else {
+              copyToClipboard(invite, 'WhatsApp invite copied! 🌿');
+            }
+          } else if (action === 'copy-link') {
+            copyToClipboard(url, 'Link copied! Ready to share 🌿');
+          } else if (action === 'copy-invite') {
+            copyToClipboard(invite, 'WhatsApp message copied! 🌿');
+          }
+        });
+      });
+
+      /* --------------------------------------------------------------------------
+       * 9. INITIALIZATION
+       * -------------------------------------------------------------------------- */
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        buildCanopy();
+        animateCanvas();
+        drawShareQr();
+      };
+    })();
+  </script>
+</body>
+</html>
